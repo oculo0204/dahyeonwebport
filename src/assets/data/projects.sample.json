@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "sample-app",
+    "title": {
+      "ko": "샘플 프로젝트 — 모바일 앱",
+      "en": "Sample project — mobile app"
+    },
+    "summary": {
+      "ko": "카드와 필터를 확인하기 위한 샘플 설명입니다.",
+      "en": "Sample summary for checking cards and filters."
+    },
+    "body": {
+      "ko": "## 개요\n\n로컬 개발용 샘플 본문입니다. 실제 글은 GitHub Discussions에서 가져옵니다.\n\n### 역할\n\n- UX 리서치와 정보 구조 설계\n- **UI 디자인**과 디자인 시스템 정리\n- 캐릭터 일러스트\n\n> 인용문 스타일 확인용 문장입니다.\n\n### 과정\n\n1. 문제 정의\n2. 와이어프레임\n3. 프로토타입과 사용성 테스트\n\n자세한 내용은 [GitHub](https://github.com)에서 볼 수 있어요.\n\n---\n\n<script>alert('이 태그는 렌더링되면 안 됩니다')</script>",
+      "en": "## Overview\n\nSample body for local development. Real posts come from GitHub Discussions."
+    },
+    "categories": ["UX·UI", "Character Design"],
+    "tags": ["UX·UI", "Character Design"],
+    "thumbnailUrl": null,
+    "order": 1,
+    "createdAt": "2026-06-01T00:00:00Z",
+    "updatedAt": "2026-06-01T00:00:00Z",
+    "discussionNumber": 1
+  },
+  {
+    "slug": "sample-brand",
+    "title": {
+      "ko": "샘플 프로젝트 — 브랜드",
+      "en": "Sample project — brand"
+    },
+    "summary": {
+      "ko": "BX 카테고리 샘플입니다.",
+      "en": "A BX category sample."
+    },
+    "body": {
+      "ko": "## 개요\n\nBX 샘플 본문입니다.",
+      "en": null
+    },
+    "categories": ["BX"],
+    "tags": ["BX"],
+    "thumbnailUrl": null,
+    "order": 2,
+    "createdAt": "2026-05-01T00:00:00Z",
+    "updatedAt": "2026-05-01T00:00:00Z",
+    "discussionNumber": 2
+  },
+  {
+    "slug": "sample-space",
+    "title": {
+      "ko": "샘플 프로젝트 — 공간",
+      "en": "Sample project — space"
+    },
+    "summary": {
+      "ko": "Space Design 카테고리 샘플입니다.",
+      "en": null
+    },
+    "body": {
+      "ko": "## 개요\n\n공간 디자인 샘플 본문입니다.",
+      "en": null
+    },
+    "categories": ["Space Design"],
+    "tags": [],
+    "thumbnailUrl": null,
+    "order": null,
+    "createdAt": "2026-04-01T00:00:00Z",
+    "updatedAt": "2026-04-01T00:00:00Z",
+    "discussionNumber": 3
+  },
+  {
+    "slug": "sample-character",
+    "title": {
+      "ko": "샘플 프로젝트 — 캐릭터",
+      "en": "Sample project — character"
+    },
+    "summary": {
+      "ko": "Character Design 카테고리 샘플입니다.",
+      "en": "A Character Design sample."
+    },
+    "body": {
+      "ko": "## 개요\n\n캐릭터 샘플 본문입니다.",
+      "en": null
+    },
+    "categories": ["Character Design"],
+    "tags": ["Character Design"],
+    "thumbnailUrl": null,
+    "order": null,
+    "createdAt": "2026-03-01T00:00:00Z",
+    "updatedAt": "2026-03-01T00:00:00Z",
+    "discussionNumber": 4
+  },
+  {
+    "slug": "sample-web",
+    "title": {
+      "ko": "샘플 프로젝트 — 웹",
+      "en": "Sample project — web"
+    },
+    "summary": {
+      "ko": "두 카테고리에 속한 샘플입니다.",
+      "en": "A sample in two categories."
+    },
+    "body": {
+      "ko": "## 개요\n\n웹 샘플 본문입니다.",
+      "en": null
+    },
+    "categories": ["UX·UI", "BX"],
+    "tags": ["UX·UI", "BX"],
+    "thumbnailUrl": null,
+    "order": null,
+    "createdAt": "2026-02-01T00:00:00Z",
+    "updatedAt": "2026-02-01T00:00:00Z",
+    "discussionNumber": 5
+  },
+  {
+    "slug": "sample-exhibit",
+    "title": {
+      "ko": "샘플 프로젝트 — 전시",
+      "en": "Sample project — exhibition"
+    },
+    "summary": {
+      "ko": "공간과 브랜드를 함께 다룬 샘플입니다.",
+      "en": "A sample covering space and brand."
+    },
+    "body": {
+      "ko": "## 개요\n\n전시 샘플 본문입니다.",
+      "en": null
+    },
+    "categories": ["Space Design", "BX"],
+    "tags": ["Space Design", "BX"],
+    "thumbnailUrl": null,
+    "order": null,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z",
+    "discussionNumber": 6
+  }
+]

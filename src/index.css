@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+/*
+ * 디자인 토큰 (Figma Foundations → Tailwind v4 테마 변수)
+ * 컴포넌트에서는 색·간격·모서리·글자 크기·그림자를 이 토큰 클래스로만 쓴다.
+ * 반응형은 나중에 같은 변수 값을 미디어쿼리에서 바꾼다.
+ */
+@theme {
+  /* 폰트 */
+  --font-sans:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-display: 'Italiana', serif;
+  --font-script: 'Pinyon Script', cursive;
+
+  /* 색상: 배경 */
+  --color-bg-page: #0f0e0e;
+  --color-bg-thumbnail: rgb(0 0 0 / 0.65);
+  --color-bg-chip-active: rgb(255 154 187 / 0.05);
+  --color-bg-track: rgb(171 161 164 / 0.25);
+  --color-bg-progress: #fdd2e0;
+
+  /* 색상: 강조 */
+  --color-accent-glow: #ff92b6;
+
+  /* 색상: 텍스트 */
+  --color-text-primary: #fff6f9;
+  --color-text-secondary: #fdd2e0;
+  --color-text-accent: #ff9abb;
+  --color-text-muted: #aba1a4;
+
+  /* 색상: 아이콘 */
+  --color-icon-default: #fdd2e0;
+  --color-icon-accent: #ff9abb;
+
+  /* 색상: 테두리 */
+  --color-border-default: #fdd2e0;
+  --color-border-accent: #ff9abb;
+
+  /* 간격 (ds- 접두사: Tailwind 기본 max-w-sm 등과 충돌 방지) */
+  --spacing-ds-2xs: 5px;
+  --spacing-ds-xs: 10px;
+  --spacing-ds-sm: 15px;
+  --spacing-ds-md: 20px;
+  --spacing-ds-lg: 40px;
+  --spacing-ds-xl: 80px;
+  --spacing-ds-2xl: 120px;
+
+  /* 모서리 (full은 Tailwind 기본 rounded-full) */
+  --radius-sm: 5px;
+  --radius-md: 20px;
+
+  /* 글자 크기 + 줄 높이 (DESIGN-SPEC 1장 타이포그래피, normal = Figma Auto)
+     굵기는 font-light(300) · font-medium(500) · font-semibold(600) · font-bold(700) 클래스로 따로 준다 */
+  --text-display-script: 320px; /* Display/Script — 섹션 배경 장식 타이틀 (font-script) */
+  --text-display-script--line-height: normal;
+  --text-hero-script: 200px; /* Display/Hero Script — 히어로 이름 (font-script) */
+  --text-hero-script--line-height: 1;
+  --text-hero-title: 110px; /* Display/Hero Title — 히어로 "Portfolio" (font-display) */
+  --text-hero-title--line-height: 1;
+  --text-display-title: 48px; /* Display/Title — 히어로 연도 (font-display) */
+  --text-display-title--line-height: normal;
+  --text-nav: 30px; /* Nav/Menu (font-display) */
+  --text-nav--line-height: normal;
+  --text-h1: 42px; /* Heading/H1 Light·Bold */
+  --text-h1--line-height: 48px;
+  --text-h2: 26px; /* Heading/H2 SemiBold */
+  --text-h2--line-height: 36px;
+  --text-body-lg: 20px; /* Body/L Bold·Medium·Light */
+  --text-body-lg--line-height: normal;
+  --text-body-md: 18px; /* Body/M Light */
+  --text-body-md--line-height: normal;
+  --text-body-sm: 17px; /* Body/S Light */
+  --text-body-sm--line-height: 32px;
+  --text-label-md: 16px; /* Label/M Medium */
+  --text-label-md--line-height: normal;
+  --text-caption: 16px; /* Caption Light */
+  --text-caption--line-height: normal;
+
+  /* 레이아웃 (page 1920 · content 1580 · margin 170 · column 500 · gutter 40) */
+  --container-page: 1920px;
+  --container-content: 1580px;
+  --container-column: 500px;
+
+  /* 효과: Glow */
+  --text-shadow-glow: 0 0 25px rgb(255 246 249 / 0.6);
+  --drop-shadow-glow: 0 0 25px rgb(255 246 249 / 0.6);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+}

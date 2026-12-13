@@ -1,0 +1,10 @@
+{
+  "name": { "ko": "▨▨▨", "en": "▨▨▨" },
+  "heroName": "▨▨▨’s",
+  "birth": { "ko": "▨▨▨▨. ▨▨. ▨▨", "en": "▨▨▨ ▨, ▨▨▨▨" },
+  "contact": { "email": "", "phone": "" },
+  "education": {
+    "ko": [{ "date": "▨▨▨▨.▨▨", "content": "▨▨▨▨▨▨" }],
+    "en": [{ "date": "▨▨▨▨.▨▨", "content": "▨▨▨▨▨▨" }]
+  }
+}
