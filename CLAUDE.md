@@ -181,6 +181,7 @@ export const siteConfig = {
 
 - 색상 값: `bg/page` #0F0E0E · `bg/thumbnail` rgb(0 0 0 / 0.65) · `bg/chip-active` rgb(255 154 187 / 0.05) · `bg/track` rgb(171 161 164 / 0.25) · `bg/progress` #FDD2E0 · `accent/glow` #FF92B6 · `text/primary` #FFF6F9 · `text/secondary` #FDD2E0 · `text/accent` #FF9ABB · `text/muted` #ABA1A4 · `icon/default` #FDD2E0 · `icon/accent` #FF9ABB · `border/default` #FDD2E0 · `border/accent` #FF9ABB
 - Glow 색: rgb(255 246 249 / 0.6)
+- 알약형(Chip·Tag) 호버는 선택된 칩과 같은 스타일(`border/accent`·`text/accent`·`bg/chip-active`)로 바뀐다. 클래스 묶음은 `src/components/common/pillHover.ts`. 같은 모양의 컴포넌트를 새로 만들면 이것을 쓴다.
 - 투명도가 있는 색은 `rgb(r g b / a)` 형식으로 쓴다. 값은 `docs/design/DESIGN-SPEC.md`가 기준이다.
 - 간격 토큰은 `ds-` 접두사를 붙인다. 접두사 없이 `--spacing-sm`으로 두면 Tailwind 기본 `max-w-sm`·`max-w-md` 등이 15px·20px로 바뀌는 것을 1단계에서 확인했다. 모서리(`--radius-sm`, `--radius-md`)는 Tailwind 기본값을 의도적으로 덮어쓴다.
 - 반응형은 나중에 같은 테마 변수 값을 미디어쿼리에서 바꾸는 방식으로 추가한다.

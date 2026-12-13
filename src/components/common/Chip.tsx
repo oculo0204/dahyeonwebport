@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { pillBase, pillHover } from './pillHover';
 
 interface ChipProps {
   label: string;
@@ -7,13 +8,15 @@ interface ChipProps {
   onClick?: () => void;
 }
 
-/** Filter Chip — padding 11/20, radius full, 1px 테두리, Body/L Medium */
+/** Filter Chip — padding 11/20, radius full, 1px 테두리, Body/L Medium. 호버하면 선택된 칩과 같은 분홍 스타일 */
 export default function Chip({ label, active = false, onClick }: ChipProps) {
   const className = clsx(
-    'inline-flex items-center rounded-full border px-ds-md py-[11px] text-body-lg font-medium whitespace-nowrap transition-colors duration-300',
-    active ? 'border-border-accent bg-bg-chip-active text-text-accent' : 'border-border-default text-text-secondary',
-    onClick && !active && 'cursor-pointer hover:border-border-accent hover:text-text-accent',
-    onClick && active && 'cursor-pointer',
+    'inline-flex items-center rounded-full border px-ds-md py-[11px] text-body-lg font-medium whitespace-nowrap',
+    pillBase,
+    active
+      ? 'border-border-accent bg-bg-chip-active text-text-accent'
+      : ['border-border-default text-text-secondary', pillHover],
+    onClick && 'cursor-pointer',
   );
 
   if (!onClick) return <span className={className}>{label}</span>;

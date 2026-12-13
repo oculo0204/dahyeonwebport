@@ -20,10 +20,12 @@ export default function ProjectSection({ t, locale }: ProjectSectionProps) {
   ];
 
   return (
-    <section id="project" className="relative overflow-x-clip">
-      {/* 글로우는 아래(Contact 쪽)로 자연스럽게 번지게 두고, 장식 타이틀만 섹션 안에서 자른다 */}
+    <section id="project" className="relative">
+      {/* 글로우는 아래(Contact 쪽)로 자연스럽게 번지게 두고, 장식 타이틀은 오른쪽 끝에서 흐려지며 잘린다 */}
       <AmbientGlow className="top-[579px] left-[342px]" />
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_right,black_calc(100%_-_400px),transparent)]">
         <DecorationTitle text={t.project.decoration} className="top-[-40px] left-[1148px] opacity-8" />
       </div>
 

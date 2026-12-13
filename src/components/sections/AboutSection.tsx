@@ -37,7 +37,10 @@ export default function AboutSection({ t }: AboutSectionProps) {
   return (
     <section id="about" className="relative h-[1390px] overflow-hidden">
       {/* 배경 레이어 */}
-      <div aria-hidden="true" className="absolute inset-0">
+      {/* 양옆 300px은 투명하게 사라지게(마스크) — 1920보다 넓은 화면에서 배경 경계가 선으로 보이지 않게 */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent,black_300px,black_calc(100%_-_300px),transparent)]">
         {siteConfig.aboutPhotoUrl ? (
           <img src={siteConfig.aboutPhotoUrl} alt="" className="size-full object-cover opacity-60" />
         ) : (
