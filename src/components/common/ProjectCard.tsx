@@ -9,14 +9,14 @@ interface ProjectCardProps {
   locale: LocaleCode;
 }
 
-/** Project Card — 너비 500, 썸네일 500×281. 카드 전체가 상세 링크 */
+/** Project Card — 그리드 칸을 꽉 채운다(1920에서 500). 썸네일 비율 500:281. 카드 전체가 상세 링크 */
 export default function ProjectCard({ project, locale }: ProjectCardProps) {
   const title = pickLocalized(project.title, locale);
   const summary = pickLocalized(project.summary, locale);
 
   return (
-    <Link to={`/projects/${project.slug}`} className="group flex w-column flex-col gap-ds-md">
-      <div className="h-[281px] w-full overflow-hidden rounded-md bg-bg-thumbnail">
+    <Link to={`/projects/${project.slug}`} className="group flex w-full flex-col gap-ds-md">
+      <div className="aspect-[500/281] w-full overflow-hidden rounded-md bg-bg-thumbnail">
         {project.thumbnailUrl && (
           <img
             src={project.thumbnailUrl}

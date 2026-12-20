@@ -6,7 +6,7 @@ const name = privateInfo.name.en;
 export const en: Locale = {
   meta: {
     title: `${name} Portfolio`,
-    description: `Portfolio of ${name}, a designer who unfolds logic through sensibility`, // TODO: 번역 확인
+    description: `Design portfolio of ${name}`,
   },
   nav: { about: 'About', project: 'Project', contact: 'Contact' },
   language: { ko: 'KO', en: 'EN', label: 'Language' },
@@ -17,9 +17,8 @@ export const en: Locale = {
   },
   about: {
     decoration: 'About',
-    // TODO: 번역 확인
-    headline: { before: 'A designer who unfolds ', highlight: 'logic', after: '\nwith a sensory touch.' },
-    keywords: ['UX·UI', 'User Research', 'BX', 'Space Design'],
+    headline: privateInfo.headline.en,
+    keywords: privateInfo.keywords,
     sections: {
       information: {
         label: 'INFORMATION',
@@ -31,29 +30,15 @@ export const en: Locale = {
       },
       award: {
         label: 'AWARD',
-        items: [
-          {
-            date: '2025.02',
-            content: 'Grand Prize, UMC 7th DEMO DAY', // TODO: 번역 확인 (최우수상)
-            detail: 'Ttatta — location-based memory service / Designer',
-          },
-          {
-            date: '2025.07',
-            content: 'First Prize, UMC 8th HACKATHON',
-            detail: 'Bef — jobs open to everyone, together with Bef / Designer', // TODO: 번역 확인
-          },
-        ],
+        items: privateInfo.award.en,
       },
       experience: {
         label: 'EXPERIENCE',
-        items: [
-          { date: '2024.09 ~ 2025.02', content: 'UMC (University MakeUs Challenge) 7th club / Designer' },
-          { date: '2025.03 ~ 2025.08', content: 'UMC (University MakeUs Challenge) 8th club / Designer' },
-        ],
+        items: privateInfo.experience.en,
       },
       certificate: {
         label: 'CERTIFICATE',
-        items: [{ date: '2026.00', content: 'GTQi Graphic Technology Qualification, Level 0' }],
+        items: privateInfo.certificate.en,
       },
       tool: { label: 'TOOL' },
     },

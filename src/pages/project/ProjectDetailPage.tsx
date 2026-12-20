@@ -33,9 +33,9 @@ export default function ProjectDetailPage() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
       <SiteHeader activeSection="project" onNavigate={goToSection} onLogoClick={() => goToSection('home')} />
-      <AmbientGlow className="top-[400px] left-[342px]" />
+      <AmbientGlow className="top-[400px] left-[342px] max-xl:left-1/2 max-xl:size-[800px] max-xl:-translate-x-1/2 max-xl:blur-[160px] max-md:size-[480px] max-md:blur-[100px]" />
 
-      <main className="relative mx-auto flex w-[1000px] flex-col gap-ds-lg pt-[217px] pb-ds-2xl">
+      <main className="relative mx-auto flex w-[1000px] flex-col gap-ds-lg pt-[217px] pb-ds-2xl max-xl:w-full max-xl:px-ds-lg max-xl:pt-[160px] max-md:gap-ds-md max-md:px-ds-md max-md:pt-[110px]">
         <button
           type="button"
           onClick={goBack}

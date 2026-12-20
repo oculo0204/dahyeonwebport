@@ -11,7 +11,7 @@ interface ChipProps {
 /** Filter Chip — padding 11/20, radius full, 1px 테두리, Body/L Medium. 호버하면 선택된 칩과 같은 분홍 스타일 */
 export default function Chip({ label, active = false, onClick }: ChipProps) {
   const className = clsx(
-    'inline-flex items-center rounded-full border px-ds-md py-[11px] text-body-lg font-medium whitespace-nowrap',
+    'inline-flex items-center rounded-full border px-ds-md py-[11px] text-body-lg max-md:px-ds-sm max-md:py-[8px] font-medium whitespace-nowrap',
     pillBase,
     active
       ? 'border-border-accent bg-bg-chip-active text-text-accent'

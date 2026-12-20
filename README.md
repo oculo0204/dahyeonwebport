@@ -15,14 +15,16 @@ npm run lint
 
 개발 서버에서 `/dev/components`를 열면 공통 컴포넌트를 한 화면에서 볼 수 있다.
 
-## 개인정보 (이름·생년월일·연락처·학력)
+## 개인정보 (About 내용 전부)
 
-개인정보는 저장소에 올리지 않는다.
+이름·생년월일·연락처·헤드라인·키워드·학력·수상·경력·자격증·툴 숙련도는 저장소에 올리지 않는다. 형식은 `src/config/private.example.json`을 본다.
 
 - 로컬: `src/config/private.example.json`을 `src/config/private.json`으로 복사해서 실제 값을 채운다. 이 파일은 `.gitignore`에 들어 있다. 없으면 `▨▨▨` 자리표시 값으로 보인다.
 - 배포: 저장소 Settings → Secrets and variables → Actions → **New repository secret**
   - Name: `SITE_PRIVATE_JSON`
   - Secret: `private.json` 내용 전체를 붙여 넣는다
+  - 내용을 바꾸려면 Secret을 수정(Update)한 뒤 Actions에서 Deploy를 다시 실행한다(Run workflow)
+  - 항목이 빠진 JSON이면 배포가 실패하고 Actions 로그에 빠진 항목 이름이 나온다
 - 사이트에 보여 주는 정보이므로 배포된 사이트에서는 누구나 볼 수 있다. Secret은 저장소(코드)에 남지 않게 해 줄 뿐이다.
 
 ## 배포

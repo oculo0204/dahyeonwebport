@@ -15,7 +15,7 @@ export default function Logo({ label, className }: LogoProps) {
       aria-label={label}
       aria-hidden={label ? undefined : true}
       className={clsx(
-        'h-[62px] w-[105px] shrink-0 text-icon-default [&>path:nth-of-type(2)]:drop-shadow-glow',
+        'h-[62px] w-[105px] shrink-0 text-icon-default max-md:h-[36px] max-md:w-[61px] [&>path:nth-of-type(2)]:drop-shadow-glow',
         className,
       )}
     />

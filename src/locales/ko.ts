@@ -7,7 +7,7 @@ const name = privateInfo.name.ko;
 export const ko = {
   meta: {
     title: `${name} 포트폴리오`,
-    description: `감각적으로 논리를 펼치는 디자이너 ${name}의 포트폴리오`,
+    description: `${name}의 디자인 포트폴리오`,
   },
   nav: { about: 'About', project: 'Project', contact: 'Contact' },
   language: { ko: 'KO', en: 'EN', label: '언어 선택' },
@@ -18,9 +18,9 @@ export const ko = {
   },
   about: {
     decoration: 'About',
-    // 강조어 앞 / 강조어 / 강조어 뒤. 줄바꿈은 \n
-    headline: { before: '감각적으로 ', highlight: '논리', after: ` 를 펼치는\n디자이너 ${name}입니다.` },
-    keywords: ['UX·UI', 'User Research', 'BX', 'Space Design'],
+    // 헤드라인·키워드·이력·툴은 개인정보 파일(private.json / GitHub Secret)에서 온다
+    headline: privateInfo.headline.ko,
+    keywords: privateInfo.keywords,
     sections: {
       information: {
         label: 'INFORMATION',
@@ -33,30 +33,15 @@ export const ko = {
       },
       award: {
         label: 'AWARD',
-        items: [
-          {
-            date: '2025.02',
-            content: 'UMC 7th DEMO DAY 최우수상 수상',
-            detail: '따따_위치기반 추억기록 서비스 / Designer',
-          },
-          {
-            date: '2025.07',
-            content: 'UMC 8th UMC HACKATHON 대상 수상',
-            detail: '베프_누구에게나 열린 일자리, 베프와 함께 / Designer',
-          },
-        ] as TimelineEntry[],
+        items: privateInfo.award.ko as TimelineEntry[],
       },
       experience: {
         label: 'EXPERIENCE',
-        items: [
-          { date: '2024.09 ~ 2025.02', content: 'UMC(University MakeUs Challenge) 7th 동아리 / Designer' },
-          { date: '2025.03 ~ 2025.08', content: 'UMC(University MakeUs Challenge) 8th 동아리 / Designer' },
-        ] as TimelineEntry[],
+        items: privateInfo.experience.ko as TimelineEntry[],
       },
       certificate: {
         label: 'CERTIFICATE',
-        // TODO: 시안의 임시 값(2026.00, 0급). 실제 취득일·등급으로 바꾸기
-        items: [{ date: '2026.00', content: 'GTQi 그래픽 기술자격 0급' }] as TimelineEntry[],
+        items: privateInfo.certificate.ko as TimelineEntry[],
       },
       tool: { label: 'TOOL' },
     },

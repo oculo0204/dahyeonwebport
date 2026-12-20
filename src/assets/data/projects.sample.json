@@ -130,5 +130,49 @@
     "createdAt": "2026-01-01T00:00:00Z",
     "updatedAt": "2026-01-01T00:00:00Z",
     "discussionNumber": 6
+  },
+  {
+    "slug": "sample-7",
+    "title": {
+      "ko": "샘플 프로젝트 — 서비스",
+      "en": "Sample project — service"
+    },
+    "summary": {
+      "ko": "페이지 넘김 확인용 샘플입니다.",
+      "en": "A sample for checking pagination."
+    },
+    "body": {
+      "ko": "## 개요\n\n페이지 넘김 확인용 샘플 본문입니다.",
+      "en": null
+    },
+    "categories": ["UX·UI"],
+    "tags": ["UX·UI"],
+    "thumbnailUrl": null,
+    "order": null,
+    "createdAt": "2025-12-01T00:00:00Z",
+    "updatedAt": "2025-12-01T00:00:00Z",
+    "discussionNumber": 7
+  },
+  {
+    "slug": "sample-8",
+    "title": {
+      "ko": "샘플 프로젝트 — 굿즈",
+      "en": "Sample project — goods"
+    },
+    "summary": {
+      "ko": "페이지 넘김 확인용 샘플입니다.",
+      "en": "A sample for checking pagination."
+    },
+    "body": {
+      "ko": "## 개요\n\n페이지 넘김 확인용 샘플 본문입니다.",
+      "en": null
+    },
+    "categories": ["Character Design"],
+    "tags": ["Character Design"],
+    "thumbnailUrl": null,
+    "order": null,
+    "createdAt": "2025-11-01T00:00:00Z",
+    "updatedAt": "2025-12-01T00:00:00Z",
+    "discussionNumber": 8
   }
 ]

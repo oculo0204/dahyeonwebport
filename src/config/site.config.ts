@@ -15,14 +15,8 @@ export const siteConfig = {
   // About 배경 인물 사진. 파일을 받으면 src/assets/images/에 넣고 import해서 넣는다. 없으면 회색 그라데이션
   aboutPhotoUrl: null as string | null,
   links: [] as { label: string; url: string }[], // SNS 등
-  // About > TOOL 숙련도. 툴 이름은 번역하지 않는다.
-  skills: [
-    { name: 'Figma', value: 100 },
-    { name: 'Notion', value: 85 },
-    { name: 'Illustrator', value: 60 },
-    { name: 'Photoshop', value: 50 },
-    { name: 'Blender', value: 50 },
-  ] as { name: string; value: number }[],
+  // About > TOOL 숙련도(개인정보 파일에서). 툴 이름은 번역하지 않는다.
+  skills: privateInfo.skills as { name: string; value: number }[],
   heroYear: '2026',
 } as const;
 

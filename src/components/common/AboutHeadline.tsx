@@ -12,7 +12,7 @@ interface AboutHeadlineProps {
 export default function AboutHeadline({ before, highlight, after }: AboutHeadlineProps) {
   return (
     <div className="relative w-fit">
-      <h2 className="text-h1 font-light whitespace-pre text-text-secondary">
+      <h2 className="text-h1 font-light whitespace-pre text-text-secondary max-md:whitespace-pre-line">
         {before}
         <span className="relative font-bold text-text-primary">
           <span aria-hidden="true" className="absolute -top-[12px] left-1/2 flex -translate-x-1/2 gap-[35px]">
@@ -25,7 +25,7 @@ export default function AboutHeadline({ before, highlight, after }: AboutHeadlin
       </h2>
       <UnderlineSvg
         aria-hidden="true"
-        className="absolute top-[calc(100%+5px)] -left-[10px] h-[23px] w-[314px] text-text-accent opacity-80"
+        className="absolute top-[calc(100%+5px)] -left-[10px] h-[23px] w-[314px] text-text-accent opacity-80 max-md:h-[16px] max-md:w-[220px]"
       />
     </div>
   );

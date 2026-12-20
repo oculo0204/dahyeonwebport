@@ -54,11 +54,11 @@
      굵기는 font-light(300) · font-medium(500) · font-semibold(600) · font-bold(700) 클래스로 따로 준다 */
   --text-display-script: 320px; /* Display/Script — 섹션 배경 장식 타이틀 (font-script) */
   --text-display-script--line-height: normal;
-  --text-hero-script: 200px; /* Display/Hero Script — 히어로 이름 (font-script) */
+  --text-hero-script: calc(200px * var(--hero-scale, 1)); /* Display/Hero Script — 히어로 이름 (font-script) */
   --text-hero-script--line-height: 1;
-  --text-hero-title: 110px; /* Display/Hero Title — 히어로 "Portfolio" (font-display) */
+  --text-hero-title: calc(110px * var(--hero-scale, 1)); /* Display/Hero Title — 히어로 "Portfolio" (font-display) */
   --text-hero-title--line-height: 1;
-  --text-display-title: 48px; /* Display/Title — 히어로 연도 (font-display) */
+  --text-display-title: calc(48px * var(--hero-scale, 1)); /* Display/Title — 히어로 연도 (font-display) */
   --text-display-title--line-height: normal;
   --text-nav: 30px; /* Nav/Menu (font-display) */
   --text-nav--line-height: normal;
@@ -85,6 +85,76 @@
   /* 효과: Glow */
   --text-shadow-glow: 0 0 25px rgb(255 246 249 / 0.6);
   --drop-shadow-glow: 0 0 25px rgb(255 246 249 / 0.6);
+}
+
+/*
+ * 반응형 — 데스크톱(1280 이상, 시안 1920)이 기준이고 아래에서는 토큰 값만 바꾼다.
+ * 태블릿: 1280 미만(Tailwind max-xl:) / 모바일: 768 미만(Tailwind max-md:)
+ * --hero-scale: 히어로(연도·이름·Portfolio)의 크기와 위치를 함께 줄이는 배율
+ */
+:root {
+  --hero-scale: 1;
+}
+
+@media (width < 80rem) {
+  :root {
+    --hero-scale: 0.72;
+    --text-display-script: 220px;
+    --text-nav: 24px;
+    --text-h1: 34px;
+    --text-h1--line-height: 42px;
+    --text-h2: 22px;
+    --text-h2--line-height: 30px;
+    --text-body-lg: 18px;
+    --text-body-md: 16px;
+    --text-body-sm: 16px;
+    --text-body-sm--line-height: 28px;
+  }
+}
+
+@media (width < 48rem) {
+  :root {
+    --hero-scale: 0.38;
+    --text-display-script: 120px;
+    --text-nav: 16px;
+    --text-h1: 24px;
+    --text-h1--line-height: 32px;
+    --text-h2: 20px;
+    --text-h2--line-height: 28px;
+    --text-body-lg: 16px;
+    --text-body-md: 14px;
+    --text-body-sm: 14px;
+    --text-body-sm--line-height: 24px;
+    --text-label-md: 13px;
+    --text-caption: 13px;
+  }
+}
+
+/* 가로로 돌린 휴대폰처럼 높이가 낮은 화면: 히어로가 한 화면에 들어오게 더 줄인다 */
+@media (orientation: landscape) and (height < 32rem) {
+  :root {
+    --hero-scale: 0.4;
+  }
+}
+
+/* 프로젝트 페이지 넘김 점(Swiper) — 토큰 색만 쓴다 */
+.project-pager-dots {
+  --swiper-pagination-color: var(--color-text-accent);
+  --swiper-pagination-bullet-inactive-color: var(--color-border-default);
+  --swiper-pagination-bullet-inactive-opacity: 0.35;
+  --swiper-pagination-bullet-size: 10px;
+  --swiper-pagination-bullet-horizontal-gap: 6px;
+}
+
+.project-pager-dots .swiper-pagination-bullet {
+  transition:
+    opacity 0.3s,
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.project-pager-dots .swiper-pagination-bullet-active {
+  box-shadow: var(--drop-shadow-glow);
 }
 
 @layer base {

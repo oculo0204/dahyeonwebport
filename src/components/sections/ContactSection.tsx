@@ -5,14 +5,14 @@ interface ContactSectionProps {
   t: Locale;
 }
 
-/** Contact — 디자인 없음. 토큰·스타일만 맞춘 최소 레이아웃(디자인이 나오면 교체) */
+/** Contact — 첫 화면처럼 화면 한 장 높이(메뉴로 이동하면 맨 위에 딱 맞고 별도 Contact로). 디자인 없음. 토큰·스타일만 맞춘 최소 레이아웃(디자인이 나오면 교체) */
 export default function ContactSection({ t }: ContactSectionProps) {
   const { email } = siteConfig.contact;
 
   return (
     <section
       id="contact"
-      className="flex min-h-[720px] flex-col items-center justify-center gap-ds-lg pt-[102px] pb-ds-2xl">
+      className="flex min-h-svh flex-col items-center justify-center gap-ds-lg pt-[102px] pb-ds-2xl text-center max-xl:pt-[82px] max-md:gap-ds-md max-md:px-ds-md max-md:pt-[60px]">
       <h2 className="font-display text-hero-title text-text-accent text-shadow-glow">{t.contact.title}</h2>
       <p className="text-body-lg font-light text-text-secondary">{t.contact.description}</p>
       {email && (
@@ -24,7 +24,7 @@ export default function ContactSection({ t }: ContactSectionProps) {
         </a>
       )}
       {siteConfig.links.length > 0 && (
-        <ul className="flex gap-ds-md">
+        <ul className="flex flex-wrap justify-center gap-ds-md">
           {siteConfig.links.map((link) => (
             <li key={link.url}>
               <a

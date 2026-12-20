@@ -14,7 +14,7 @@ export default function NavItem({ label, active = false, onClick }: NavItemProps
       type="button"
       onClick={onClick}
       aria-current={active ? 'true' : undefined}
-      className="flex h-[52px] cursor-pointer flex-col items-center gap-[3px]">
+      className="flex h-[52px] cursor-pointer flex-col items-center gap-[3px] max-md:h-[40px]">
       <StarIcon className={clsx('transition-opacity duration-300', active ? 'opacity-100' : 'opacity-0')} />
       <span
         className={clsx(

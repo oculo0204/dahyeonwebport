@@ -8,12 +8,12 @@ interface TimelineItemProps {
 export default function TimelineItem({ date, content, detail }: TimelineItemProps) {
   return (
     <div className="flex flex-col gap-ds-2xs">
-      <div className="flex items-center gap-ds-xs text-body-lg font-light text-text-primary">
+      <div className="flex items-center gap-ds-xs text-body-lg font-light text-text-primary max-md:flex-col max-md:items-start max-md:gap-0">
         <span className="whitespace-nowrap">{date}</span>
-        <span aria-hidden="true" className="size-[2px] shrink-0 rounded-full bg-text-primary" />
+        <span aria-hidden="true" className="size-[2px] shrink-0 rounded-full bg-text-primary max-md:hidden" />
         <span>{content}</span>
       </div>
-      {detail && <p className="pl-[97px] text-body-md font-light text-text-muted">{detail}</p>}
+      {detail && <p className="pl-[97px] text-body-md font-light text-text-muted max-md:pl-0">{detail}</p>}
     </div>
   );
 }

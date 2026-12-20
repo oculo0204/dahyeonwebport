@@ -31,12 +31,16 @@ export default function Header({
   className,
 }: HeaderProps) {
   return (
-    <header className={clsx('flex w-full items-center justify-between px-[90px] py-ds-md', className)}>
+    <header
+      className={clsx(
+        'flex w-full items-center justify-between px-[90px] py-ds-md max-xl:px-ds-lg max-xl:py-ds-xs max-md:px-ds-md',
+        className,
+      )}>
       <button type="button" onClick={onLogoClick} className="cursor-pointer" aria-label={logoLabel}>
         <Logo />
       </button>
       <nav>
-        <ul className="flex items-end gap-ds-2xl">
+        <ul className="flex items-end gap-ds-2xl max-xl:gap-ds-xl max-md:gap-ds-md">
           {items.map((item) => (
             <li key={item.id}>
               <NavItem label={item.label} active={activeSection === item.id} onClick={() => onNavigate(item.id)} />
@@ -44,7 +48,7 @@ export default function Header({
           ))}
         </ul>
       </nav>
-      <div className="flex w-[105px] justify-end">{rightSlot}</div>
+      <div className="flex w-[105px] justify-end max-md:w-auto">{rightSlot}</div>
     </header>
   );
 }

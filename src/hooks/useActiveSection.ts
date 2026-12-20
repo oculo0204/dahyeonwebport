@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 /**
  * 화면 세로 가운데 선에 걸친 섹션의 id를 돌려준다(IntersectionObserver).
  * 메뉴에 없는 섹션(home)이 걸리면 그 id 그대로 돌려주므로, 메뉴 쪽에서는 active가 없다.
+ * 페이지 맨 끝에 닿으면 마지막 섹션을 돌려준다.
  */
 export function useActiveSection(ids: readonly string[]): string | null {
   const [active, setActive] = useState<string | null>(null);
@@ -24,7 +25,19 @@ export function useActiveSection(ids: readonly string[]): string | null {
       { rootMargin: '-50% 0px -50% 0px', threshold: 0 },
     );
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    // 페이지 맨 끝까지 내려가면 마지막 섹션을 active로(마지막 섹션이 가운데 선에 못 닿는 경우 대비)
+    const last = elements[elements.length - 1];
+    const onScroll = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) setActive(last.id);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [key]);
 
   return active;
