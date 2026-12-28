@@ -85,12 +85,20 @@ Discussions 탭 왼쪽 목록에 이미 **Projects**가 있으면 [3. 프로젝�
 
 ## 3. 프로젝트 올리기
 
-1. Discussions 탭에서 **New discussion**을 누르고 **Projects**를 고른다. [새 글 쓰기](../../discussions/new?category=projects)를 바로 열어도 된다.
+1. Discussions 탭에서 **New discussion**을 누른다.
 
    <img src="./docs/images/05-new-discussion.png" alt="New discussion 버튼 위치" width="500" />
 
-2. 맨 위 제목에 프로젝트 제목을 적고 아래 칸을 채운다.
-3. **Start discussion**을 누른다. 보통 몇 분 안에 사이트에 나온다.
+2. **Projects** 옆의 **Get started**를 누른다. [새 글 쓰기](../../discussions/new?category=projects)를 열면 1, 2번을 건너뛴다.
+
+   <img src="./docs/images/06-pick-projects.png" alt="Projects 옆 Get started 버튼" width="600" />
+
+3. 맨 위 제목에 프로젝트 제목을 적고 아래 칸을 채운다.
+4. **Start discussion**을 누른다. 보통 몇 분 안에 사이트에 나온다.
+
+쓴 내용은 사이트에서 이렇게 보인다. ① 썸네일 ② 제목 ③ 한 줄 설명 ④ 태그 ⑤ 카테고리(필터 버튼)
+
+<img src="./docs/images/12-site-result.png" alt="사이트의 프로젝트 목록에서 각 칸이 보이는 위치" width="700" />
 
 | 칸                 | 쓰는 법                                                                                        |
 | ------------------ | ---------------------------------------------------------------------------------------------- |
@@ -154,6 +162,8 @@ Discussions 탭 왼쪽 목록에 이미 **Projects**가 있으면 [3. 프로젝�
 
 글을 열고 글 상자 오른쪽 위의 `···` → **Edit** → 내용을 고치고 저장한다. 제목 옆에 있는 **Edit** 버튼은 제목만 고친다. 저장하면 사이트에도 자동으로 반영된다.
 
+<img src="./docs/images/08-edit-post.png" alt="글 상자 오른쪽 위의 점 세 개 버튼" width="500" />
+
 > 고칠 때는 양식 대신 전체 글이 한 번에 열린다. `### 카테고리`, `### 본문`처럼 **`###`로 시작하는 칸 이름 줄은 지우거나 바꾸지 않는다.** 지우면 그 칸이 빈 것으로 처리된다.
 
 ## 프로젝트 숨기기
@@ -167,8 +177,10 @@ Discussions 탭 왼쪽 목록에 이미 **Projects**가 있으면 [3. 프로젝�
 
 프로젝트 목록 위의 버튼(`UX·UI`, `BX` 등)은 Discussions의 **카테고리 설정** 글에서 바꾼다. 사이트의 버튼과 글쓰기 화면의 선택지가 같이 바뀐다.
 
+<img src="./docs/images/09-filter-buttons.png" alt="사이트의 필터 버튼" width="500" />
+
 1. [Discussions](../../discussions)에서 **카테고리 설정** 글을 연다.
-2. 글 상자 오른쪽 위의 `···` → **Edit**를 누른다.
+2. 글 상자 오른쪽 위의 `···` → **Edit**를 누른다. ([버튼 위치](#프로젝트-고치기))
 3. 목록을 고치고 저장한다. 몇 분 안에 자동으로 반영된다.
    - 추가: 새 줄에 `- 이름`을 적는다. 예: `- Motion`
    - 삭제: 그 줄을 지운다.
@@ -182,6 +194,9 @@ Discussions 탭 왼쪽 목록에 이미 **Projects**가 있으면 [3. 프로젝�
 **카테고리 설정 글이 없으면** 버튼은 처음 4개 그대로다. 바꾸고 싶을 때 새로 만든다.
 
 1. [새 글 쓰기](../../discussions/new/choose)에서 **Announcements**의 **Get started**를 누른다.
+
+   <img src="./docs/images/07-pick-announcements.png" alt="Announcements 옆 Get started 버튼" width="600" />
+
 2. 제목에 `카테고리 설정`을 적는다.
 3. 내용에 버튼 이름을 남길 것까지 모두 적고 **Start discussion**을 누른다.
 
@@ -196,14 +211,18 @@ Announcements의 이름은 `세팅`처럼 바꿔도 된다. 글이 어느 카테
 
 ## 예시 글 넣기·지우기
 
-어떻게 써야 할지 모르겠으면 예시 글 4개를 자동으로 넣고, 고쳐서 내 글로 만들면 된다.
+어떻게 써야 할지 모르겠으면 예시 글 8개를 자동으로 넣고, 고쳐서 내 글로 만들면 된다.
 
 1. [예시 글](../../actions/workflows/examples.yml)을 연다. (Actions 탭 → 왼쪽의 **예시 글**)
-2. 오른쪽의 **Run workflow**를 누른다.
-3. 작은 창에서 **넣기**를 고르고 그 창의 초록색 **Run workflow**를 누른다.
-4. 몇 분 뒤 Discussions의 Projects와 사이트에 `[예시]`로 시작하는 글이 생긴다.
+2. 오른쪽의 ① **Run workflow**를 누르고, ② **넣기**를 고른 다음, ③ 창 안의 초록색 **Run workflow**를 누른다.
 
-- 예시는 앱, 카페 브랜딩, 전시 공간, 캐릭터 4개다. 필요 없으면 넣지 않아도 된다.
+   <img src="./docs/images/10-run-workflow.png" alt="Run workflow를 누르는 순서" width="500" />
+
+3. 몇 분 뒤 Discussions의 Projects와 사이트에 `[예시]`로 시작하는 글이 생긴다.
+
+- 예시는 카테고리마다 2개씩 8개다. 필요 없으면 넣지 않아도 된다.
+- 이미 있는 예시는 다시 넣지 않는다.
+- 글이 많으면 목록이 여러 쪽으로 나뉜다. 한 쪽에 PC 6개, 태블릿 4개, 휴대폰 3개까지 보이고, 아래 점을 누르거나 옆으로 밀면 넘어간다.
 - 내 글로 만들려면 글을 열어 제목의 `[예시]`를 지우고 내용과 이미지를 바꾼다.
 - 같은 화면에서 **지우기**를 고르면 고치지 않은 예시만 지워진다. 제목이나 내용을 고친 글은 남는다.
 
@@ -215,7 +234,7 @@ About에 보이는 내용은 `SITE_PRIVATE_JSON`이라는 비밀값 하나에 �
 2. [Settings → Secrets and variables → Actions](../../settings/secrets/actions)를 연다.
 3. 처음이면 **New repository secret**을 눌러 Name에 `SITE_PRIVATE_JSON`을 적는다. 이미 있으면 옆의 연필 버튼을 누른다.
 4. Secret 칸에 메모장 내용 전체를 붙여 넣고 저장한다.
-5. [Actions → Deploy](../../actions/workflows/deploy.yml)에서 **Run workflow**를 누른다. 이걸 눌러야 사이트가 바뀐다.
+5. [Actions → Deploy](../../actions/workflows/deploy.yml)에서 **Run workflow** → 창 안의 초록색 **Run workflow**를 누른다. 이걸 눌러야 사이트가 바뀐다. ([버튼 위치](#예시-글-넣기지우기). 이 화면에는 넣기·지우기를 고르는 칸이 없다)
 
 - **메모장 파일은 내 컴퓨터에 보관한다.** GitHub은 저장한 비밀값을 다시 보여 주지 않아서, 다음에 고칠 때 이 파일이 필요하다.
 - `"name"` 같은 항목 이름, 따옴표, 쉼표, 괄호는 지우지 않는다. `ko`는 한국어 화면, `en`은 영어 화면이다.
@@ -233,7 +252,9 @@ About에 보이는 내용은 `SITE_PRIVATE_JSON`이라는 비밀값 하나에 �
 
 ## 사이트가 안 바뀔 때
 
-[Actions](../../actions)에서 맨 위 Deploy를 본다.
+[Actions](../../actions)에서 맨 위 **Deploy** 왼쪽의 표시를 본다.
+
+<img src="./docs/images/11-actions.png" alt="Actions 목록의 상태 표시" width="700" />
 
 | 표시        | 뜻과 할 일                                                                               |
 | ----------- | ---------------------------------------------------------------------------------------- |

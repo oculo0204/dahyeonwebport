@@ -5,6 +5,7 @@ import process from 'node:process';
 import { readCategories } from './categories.mjs';
 import { fetchDiscussions, graphql, isExampleBot, owner, repo } from './github.mjs';
 
+// PC에서 한 쪽에 6개까지 보이므로, 넘어가는 모습까지 볼 수 있게 8개를 둔다
 const EXAMPLES = [
   {
     title: '[예시] 산책 기록 앱',
@@ -53,6 +54,54 @@ const EXAMPLES = [
     roles: ['캐릭터 디자인', '표정과 동작 시트', '굿즈 디자인'],
     titleEn: '[Example] Sprout character',
     summaryEn: 'A sprout-headed character and its goods',
+  },
+  {
+    title: '[예시] 책 읽는 웹사이트',
+    slug: 'example-web',
+    category: 'UX·UI',
+    summary: '긴 글을 편하게 읽도록 만든 웹 디자인',
+    tags: '웹, 타이포그래피',
+    image: 'example-web.png',
+    intro: '긴 글을 끝까지 읽게 만드는 것을 목표로, 글자 크기와 줄 간격부터 정한 읽기 전용 웹사이트입니다.',
+    roles: ['화면 구조 설계', '타이포그래피', '웹 디자인'],
+    titleEn: '[Example] Reading website',
+    summaryEn: 'A web design made for reading long texts',
+  },
+  {
+    title: '[예시] 불꽃 축제 아이덴티티',
+    slug: 'example-festival',
+    category: 'BX',
+    summary: '여름밤 불꽃 축제의 포스터와 그래픽',
+    tags: '포스터, 그래픽',
+    image: 'example-festival.png',
+    intro: '크기가 다른 불꽃 세 개를 기본 그래픽으로 정하고, 포스터와 티켓에 반복해서 썼습니다.',
+    roles: ['그래픽 모티프 디자인', '포스터 디자인'],
+    titleEn: '[Example] Fireworks festival identity',
+    summaryEn: 'Poster and graphics for a summer night festival',
+  },
+  {
+    title: '[예시] 줄무늬 팝업스토어',
+    slug: 'example-popup',
+    category: 'Space Design',
+    summary: '멀리서도 눈에 띄는 줄무늬 팝업스토어',
+    tags: '팝업스토어, 공간',
+    image: 'example-popup.png',
+    intro: '멀리서도 알아볼 수 있도록 큰 줄무늬 차양을 중심에 둔 작은 팝업스토어입니다.',
+    roles: ['외관 디자인', '진열 계획', '3D 시안'],
+    titleEn: '[Example] Striped pop-up store',
+    summaryEn: 'A pop-up store that stands out from afar',
+  },
+  {
+    title: '[예시] 구름 이모티콘',
+    slug: 'example-sticker',
+    category: 'Character Design',
+    summary: '하루의 기분을 담은 구름 이모티콘',
+    tags: '이모티콘, 일러스트',
+    image: 'example-sticker.png',
+    intro: '기쁨, 윙크, 졸림, 놀람을 간단한 선으로 표현한 구름 이모티콘입니다.',
+    roles: ['캐릭터 디자인', '표정 디자인'],
+    titleEn: '[Example] Cloud stickers',
+    summaryEn: 'Cloud stickers that show the mood of the day',
   },
 ];
 
