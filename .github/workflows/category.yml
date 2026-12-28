@@ -1,6 +1,6 @@
 name: 카테고리 바꾸기
 
-# 저장소 주인이 쓴 "카테고리 설정" 글을 올리거나 고치면 글쓰기 양식의 카테고리를 맞추고 사이트를 다시 배포한다.
+# 저장소 주인이 쓴 "카테고리 설정" 글(제목은 카테고리 세팅·설정·세팅도 된다. 어느 Discussions 카테고리에 있든 상관없다)을 올리거나 고치면 글쓰기 양식의 카테고리를 맞추고 사이트를 다시 배포한다.
 on:
   discussion:
     types: [created, edited]
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   edit:
     if: >-
-      github.event.discussion.title == '카테고리 설정' &&
+      contains(fromJSON('["카테고리 설정", "카테고리 세팅", "설정", "세팅"]'), github.event.discussion.title) &&
       github.event.discussion.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:

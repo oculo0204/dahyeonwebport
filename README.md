@@ -28,7 +28,8 @@
 3. **여기부터는 새로 만든 내 저장소에서 한다.** [Settings → Pages](../../settings/pages)에서 Source를 **GitHub Actions**로 고른다.
 4. [2. Discussions 설정](#2-discussions-설정-처음-한-번만)을 따라 Discussions를 켜고 `Projects` 카테고리를 만든다.
 5. [이름·연락처·이력 바꾸기](#이름연락처이력-바꾸기)를 따라 내 정보를 넣는다. 마지막에 **Run workflow**를 누르면 사이트가 만들어진다.
-6. 몇 분 뒤 [Settings → Pages](../../settings/pages) 맨 위에 나오는 주소를 연다.
+6. 원하면 [예시 글](#예시-글-넣기지우기)을 넣어 본다. 고쳐 쓰면 편하다.
+7. 몇 분 뒤 [Settings → Pages](../../settings/pages) 맨 위에 나오는 주소를 연다.
 
 - 처음에 Actions에 빨간색 X가 보여도 괜찮다. 3~5번을 하기 전에 한 번 실행된 것이다.
 - 원래 저장소의 프로젝트 글과 개인정보는 복사되지 않는다.
@@ -154,12 +155,35 @@ Discussions 탭 왼쪽 목록에 이미 **Projects**가 있으면 [3. 프로젝�
    - 삭제: 그 줄을 지운다.
    - 순서: 위에 있는 것이 사이트에서 왼쪽에 나온다.
 
-- 글 제목 `카테고리 설정`은 바꾸지 않는다. 이 제목으로 글을 찾는다.
+- 글 제목은 `카테고리 설정`, `카테고리 세팅`, `설정`, `세팅` 중 하나여야 한다. 이 제목으로 글을 찾는다. 이런 글은 하나만 둔다.
 - 이름에 쉼표, 따옴표, `#`은 쓸 수 없다. `ALL` 버튼은 적지 않아도 항상 나온다.
 - 카테고리를 지워도 프로젝트 글은 남는다. 다른 카테고리가 없는 글은 `ALL`에서만 보인다.
 - 이름을 바꾸면 그 카테고리를 쓰던 프로젝트 글도 열어서 `### 카테고리` 아래의 이름을 새 이름으로 고친다.
 
-**카테고리 설정 글이 없으면** [이 링크](../../discussions/new?category=announcements&title=%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC%20%EC%84%A4%EC%A0%95&body=%EC%95%84%EB%9E%98%20%EB%AA%A9%EB%A1%9D%EC%9D%B4%20%EC%82%AC%EC%9D%B4%ED%8A%B8%EC%9D%98%20%ED%95%84%ED%84%B0%20%EB%B2%84%ED%8A%BC%EC%9D%B4%20%EB%90%A9%EB%8B%88%EB%8B%A4.%20%ED%95%9C%20%EC%A4%84%EC%97%90%20%ED%95%98%EB%82%98%EC%94%A9%20%EC%A0%81%EA%B3%A0%2C%20%EC%B6%94%EA%B0%80%ED%95%98%EA%B1%B0%EB%82%98%20%EC%A7%80%EC%9A%B4%20%EB%92%A4%20%EC%A0%80%EC%9E%A5%ED%95%98%EC%84%B8%EC%9A%94.%0A%0A-%20UX%C2%B7UI%0A-%20BX%0A-%20Space%20Design%0A-%20Character%20Design)로 새로 만든다. 제목과 목록이 채워져 있으니 **Start discussion**만 누르면 된다.
+**카테고리 설정 글이 없으면** 버튼은 처음 4개 그대로다. 바꾸고 싶을 때 새로 만든다.
+
+1. [새 글 쓰기](../../discussions/new/choose)에서 **Announcements**의 **Get started**를 누른다.
+2. 제목에 `카테고리 설정`을 적는다.
+3. 내용에 버튼 이름을 남길 것까지 모두 적고 **Start discussion**을 누른다.
+
+   ```
+   - UX·UI
+   - BX
+   - Space Design
+   - Character Design
+   ```
+
+Announcements의 이름은 `세팅`처럼 바꿔도 된다. 글이 어느 카테고리에 있든 제목으로 찾는다. 단, **Projects**의 이름은 바꾸지 않는다.
+
+## 예시 글 넣기·지우기
+
+어떻게 써야 할지 모르겠으면 예시 글 4개를 자동으로 넣고, 고쳐서 내 글로 만들면 된다.
+
+1. [예시 글](../../actions/workflows/examples.yml)을 연다. (Actions 탭 → 왼쪽의 **예시 글**)
+2. 오른쪽의 **Run workflow** → **넣기** → 초록색 **Run workflow**를 누른다.
+3. 몇 분 뒤 Discussions의 Projects와 사이트에 `[예시]`로 시작하는 글이 생긴다.
+
+- 같은 화면에서 **지우기**를 고르면 고치지 않은 예시만 지워진다. 제목이나 내용을 고친 글은 남는다.
 
 ## 프로젝트 고치기
 
@@ -169,7 +193,7 @@ Discussions 탭 왼쪽 목록에 이미 **Projects**가 있으면 [3. 프로젝�
 
 ## 프로젝트 숨기기
 
-- 숨기기: 글 아래쪽의 **Close discussion**
+- 숨기기: 글 아래쪽의 **Close discussion**. 몇 분 뒤 사이트에서 사라진다
 - 다시 보이기: 같은 자리의 **Reopen discussion**
 
 숨긴 글도 GitHub에서는 누구나 볼 수 있다. 완전히 없애려면 글을 삭제한다. 삭제하면 되돌릴 수 없다.

@@ -262,7 +262,7 @@ export const siteConfig = {
 
 - 빌드 스크립트는 아래 조건을 **모두** 만족하는 글만 가져온다.
   - 카테고리가 `projects`
-  - 작성자가 `site.config.json`의 `github.siteOwner`와 같다
+  - 작성자가 `site.config.json`의 `github.siteOwner`와 같다. 예외로 `github-actions` 봇(이 저장소의 `예시 글` 워크플로)이 쓴 글도 가져온다
   - 닫히지 않은 글(`closed == false`). 닫기 = 숨기기, 다시 열기 = 공개.
 - `siteOwner`가 비어 있으면 글을 하나도 가져오지 않고 경고한다(누구 글이든 통과하는 상황을 막는다).
 - 댓글은 가져오지 않는다.

@@ -1,0 +1,40 @@
+name: 예시 글
+
+# Actions 화면에서 Run workflow로 실행한다. Projects에 예시 글을 넣거나 지우고 사이트를 다시 배포한다.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 예시 글을 어떻게 할까요?
+        type: choice
+        options:
+          - 넣기
+          - 지우기
+        required: true
+
+permissions:
+  contents: read
+  discussions: write # 글 쓰기·지우기
+  actions: write # Deploy 실행
+
+concurrency:
+  group: examples
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 예시 글 넣기·지우기
+        run: node scripts/example-posts.mjs
+        env:
+          EXAMPLE_ACTION: ${{ inputs.action }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # 워크플로가 쓴 글은 Deploy를 자동으로 실행하지 않으므로 직접 실행한다
+      - name: 배포 실행
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

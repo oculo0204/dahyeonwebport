@@ -1,30 +1,17 @@
-/* global console, fetch, URL */
+/* global console, URL */
 // 빌드 전에 GitHub Discussions(Projects 카테고리)의 글을 읽어 src/assets/data/projects.json을 만든다.
 // - 설정은 site.config.json에서 읽는다. 환경변수는 GITHUB_TOKEN과 Actions가 넣어 주는 GITHUB_REPOSITORY만 쓴다.
 // - 카테고리(필터 버튼)는 글쓰기 양식의 선택지가 기준이다. 읽어서 src/assets/data/categories.json으로 만든다.
 // - 토큰이 없으면(로컬 개발) projects.sample.json을 복사한다.
 // - 글 하나가 잘못돼도 경고만 하고 계속한다. API 호출이 실패하면 빌드를 멈춰 기존 사이트를 지킨다.
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
 import { readCategories } from './categories.mjs';
+import { fetchDiscussions, isExampleBot, siteOwner } from './github.mjs';
 
-const CATEGORY_SLUG = 'projects';
 const samplePath = new URL('../src/assets/data/projects.sample.json', import.meta.url);
 const outputPath = new URL('../src/assets/data/projects.json', import.meta.url);
 const categoriesPath = new URL('../src/assets/data/categories.json', import.meta.url);
-const config = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
-
-/**
- * Actions에서는 지금 저장소(GITHUB_REPOSITORY)를 기준으로 한다. 복사해 간 저장소에서 설정 파일을 고치지 않아도 된다.
- * 저장소 주인이 site.config.json의 owner와 다르면(복사본) 그 주인이 쓴 글만 가져온다.
- */
-function resolveGithub() {
-  const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? '').split('/');
-  if (!owner || !repo) return config.github;
-  const isCopy = owner.toLowerCase() !== config.github.owner.toLowerCase();
-  return { owner, repo, siteOwner: isCopy ? owner : config.github.siteOwner };
-}
-const { owner, repo, siteOwner } = resolveGithub();
 
 /** 글쓰기 양식(.github/DISCUSSION_TEMPLATE/projects.yml)의 라벨. 순서도 양식과 같아야 한다 */
 const LABELS = [
@@ -146,83 +133,6 @@ function compareProjects(a, b) {
   return b.createdAt.localeCompare(a.createdAt);
 }
 
-async function graphql(token, query, variables) {
-  const response = await fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query, variables }),
-  });
-  if (!response.ok) throw new Error(`GitHub API 응답 ${response.status}`);
-  const { data, errors } = await response.json();
-  if (errors?.length) throw new Error(errors.map((error) => error.message).join(' / '));
-  if (!data?.repository) throw new Error(`저장소 ${owner}/${repo}를 찾을 수 없습니다.`);
-  return data.repository;
-}
-
-async function fetchDiscussions(token) {
-  // discussionCategory(slug:)는 있는 카테고리도 못 찾는 경우가 있어, 목록에서 주소나 이름으로 찾는다
-  const { discussionCategories } = await graphql(
-    token,
-    `
-      query ($owner: String!, $repo: String!) {
-        repository(owner: $owner, name: $repo) {
-          discussionCategories(first: 100) {
-            nodes {
-              id
-              name
-              slug
-            }
-          }
-        }
-      }
-    `,
-    { owner, repo },
-  );
-  const categories = discussionCategories.nodes;
-  const category =
-    categories.find(({ slug }) => slug === CATEGORY_SLUG) ??
-    categories.find(({ name }) => name.trim().toLowerCase() === CATEGORY_SLUG);
-  if (!category) {
-    const found = categories.map(({ name, slug }) => `${name}(${slug})`).join(', ') || '없음';
-    throw new Error(`Discussions에 'Projects' 카테고리가 없습니다. 지금 있는 카테고리: ${found}`);
-  }
-
-  const nodes = [];
-  let after = null;
-  do {
-    const { discussions } = await graphql(
-      token,
-      `
-        query ($owner: String!, $repo: String!, $categoryId: ID!, $after: String) {
-          repository(owner: $owner, name: $repo) {
-            discussions(first: 50, after: $after, categoryId: $categoryId) {
-              nodes {
-                number
-                title
-                body
-                closed
-                createdAt
-                updatedAt
-                author {
-                  login
-                }
-              }
-              pageInfo {
-                hasNextPage
-                endCursor
-              }
-            }
-          }
-        }
-      `,
-      { owner, repo, categoryId: category.id, after },
-    );
-    nodes.push(...discussions.nodes);
-    after = discussions.pageInfo.hasNextPage ? discussions.pageInfo.endCursor : null;
-  } while (after);
-  return nodes;
-}
-
 async function main() {
   const categories = readCategories();
   writeFileSync(categoriesPath, `${JSON.stringify(categories, null, 2)}\n`);
@@ -238,10 +148,11 @@ async function main() {
   if (!siteOwner) {
     warn('site.config.json의 github.siteOwner가 비어 있어 글을 가져오지 않습니다.');
   } else {
-    // 사이트 주인이 쓴, 닫히지 않은 글만. 오래된 글이 먼저 주소 이름을 차지한다
+    // 사이트 주인(또는 예시 글 버튼)이 쓴, 닫히지 않은 글만. 오래된 글이 먼저 주소 이름을 차지한다
     const usedSlugs = new Set();
-    projects = (await fetchDiscussions(token))
-      .filter((d) => !d.closed && d.author?.login.toLowerCase() === siteOwner.toLowerCase())
+    const { discussions } = await fetchDiscussions(token);
+    projects = discussions
+      .filter((d) => !d.closed && (d.author?.login.toLowerCase() === siteOwner.toLowerCase() || isExampleBot(d.author)))
       .sort((a, b) => a.number - b.number)
       .map((d) => toProject(d, usedSlugs, categories))
       .sort(compareProjects);

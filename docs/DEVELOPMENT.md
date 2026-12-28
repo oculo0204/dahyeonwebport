@@ -33,6 +33,7 @@ http://localhost:5173 을 연다.
 3. 빌드해서 GitHub Pages에 올린다.
 
 - `site.config.json`의 `github.siteOwner`가 쓴, 닫히지 않은 글만 가져온다.
+- 예외로 `github-actions` 봇이 쓴 글도 가져온다. Actions의 `예시 글`(`examples.yml`, `scripts/example-posts.mjs`)이 예시 4개를 넣고 지운다.
 - 글의 형식이 잘못되면 Actions에 경고를 남기고 계속한다. API 호출이 실패하면 빌드를 멈춰 기존 사이트를 유지한다.
 - `Projects` 카테고리가 없으면 빌드를 멈추고, 지금 있는 카테고리 이름을 오류에 적는다.
 - 글쓰기 양식은 `.github/DISCUSSION_TEMPLATE/projects.yml`이다. 라벨을 바꾸면 스크립트의 `LABELS`도 같이 바꾼다.
@@ -70,7 +71,7 @@ src/
 ├── hooks/ stores/ types/
 ├── assets/             # icons, data(projects.sample.json, projects.json)
 └── index.css           # 디자인 토큰, 반응형 값
-scripts/                # fetch-projects.mjs, categories.mjs, edit-category.mjs, write-private.mjs
+scripts/                # fetch-projects.mjs, github.mjs, example-posts.mjs, categories.mjs, edit-category.mjs, write-private.mjs
 .github/                # 글쓰기 양식, 배포 워크플로
 docs/design/            # 디자인 스펙 (스크린샷은 로컬 전용)
 ```
