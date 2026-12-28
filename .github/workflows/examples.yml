@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
   discussions: write # 글 쓰기·지우기
-  actions: write # Deploy 실행
+  actions: write # 사이트 배포 실행
 
 concurrency:
   group: examples
@@ -33,7 +33,7 @@ jobs:
           EXAMPLE_ACTION: ${{ inputs.action }}
           GITHUB_TOKEN: ${{ github.token }}
 
-      # 워크플로가 쓴 글은 Deploy를 자동으로 실행하지 않으므로 직접 실행한다
+      # 워크플로가 쓴 글은 사이트 배포를 자동으로 실행하지 않으므로 직접 실행한다
       - name: 배포 실행
         run: gh workflow run deploy.yml --ref main
         env:

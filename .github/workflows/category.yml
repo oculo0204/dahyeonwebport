@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write # 양식 파일 커밋
-  actions: write # Deploy 실행
+  actions: write # 사이트 배포 실행
 
 concurrency:
   group: category
@@ -30,7 +30,7 @@ jobs:
           # 글 내용은 명령에 직접 끼워 넣지 않고 환경변수로만 넘긴다
           DISCUSSION_BODY: ${{ github.event.discussion.body }}
 
-      # 워크플로가 push한 커밋은 Deploy를 자동으로 실행하지 않으므로 직접 실행한다
+      # 워크플로가 push한 커밋은 사이트 배포를 자동으로 실행하지 않으므로 직접 실행한다
       - name: 커밋하고 배포
         run: |
           if git diff --quiet; then

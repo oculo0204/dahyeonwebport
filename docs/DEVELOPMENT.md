@@ -38,7 +38,7 @@ http://localhost:5173 을 연다.
 - `Projects` 카테고리가 없으면 빌드를 멈추고, 지금 있는 카테고리 이름을 오류에 적는다.
 - 글쓰기 양식은 `.github/DISCUSSION_TEMPLATE/projects.yml`이다. 라벨을 바꾸면 스크립트의 `LABELS`도 같이 바꾼다.
 - 카테고리(필터 버튼)는 이 양식의 `options`가 단일 출처다. 같은 스크립트가 읽어 `src/assets/data/categories.json`(gitignore)을 만든다.
-- 저장소 주인이 Discussions의 `카테고리 설정` 글을 고치면 `category.yml`이 실행된다. `scripts/edit-category.mjs`가 글의 목록을 양식에 옮기고, `main`에 커밋한 뒤 Deploy를 실행한다. 양식 파일을 직접 고치면 다음에 이 글을 고칠 때 덮어써진다.
+- 저장소 주인이 Discussions의 `카테고리 설정` 글을 고치면 `category.yml`이 실행된다. `scripts/edit-category.mjs`가 글의 목록을 양식에 옮기고, `main`에 커밋한 뒤 사이트 배포를 실행한다. 양식 파일을 직접 고치면 다음에 이 글을 고칠 때 덮어써진다.
 - 웹이나 Actions에서 바뀐 뒤에는 로컬에서 `git pull`을 먼저 한다.
 
 ## 배포

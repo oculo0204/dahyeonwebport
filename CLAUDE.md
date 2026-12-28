@@ -350,7 +350,7 @@ export const siteConfig = {
 - 새 프로젝트 올리기 / 수정하기 / 숨기기(닫기) / 다시 보이기
 - 이미지 넣는 법, slug 정하는 법, 영어 칸은 선택이라는 것
 - **수정할 때 `###`로 시작하는 제목 줄은 지우거나 바꾸지 말 것**
-- 이름·연락처·이력 바꾸는 법: Secret `SITE_PRIVATE_JSON` 수정 → Actions에서 Deploy 다시 실행
+- 이름·연락처·이력 바꾸는 법: Secret `SITE_PRIVATE_JSON` 수정 → Actions에서 사이트 배포 다시 실행
 - 화면 문구·SNS 링크 바꾸는 법: GitHub에서 `src/locales/ko.ts`, `en.ts`, `src/config/site.config.ts` 파일의 연필(편집) 버튼 → 따옴표 안의 글자만 고치기 → Commit
 - 여기 넣은 정보는 누구나 볼 수 있다는 것
 - 반영까지 1~2분, 안 바뀌면 Actions 탭에서 확인하는 법

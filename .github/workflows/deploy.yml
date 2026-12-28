@@ -1,4 +1,11 @@
-name: Deploy
+name: 사이트에 올리기
+
+# Actions 목록에 보이는 제목. 시작할 때 정해져 끝난 뒤에도 그대로이므로, 진행 중과 완료에 모두 맞는 문구를 쓴다
+run-name: >-
+  ${{ github.event_name == 'discussion'
+  && format('사이트에 올리기: {0}', github.event.discussion.title)
+  || '사이트에 올리기' }}
+  (노란색이면 기다려 주세요, 초록색 체크면 완료)
 
 on:
   push:
@@ -20,6 +27,7 @@ concurrency:
 
 jobs:
   build:
+    name: 1. 사이트 만들기 (약 1분)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,11 +54,25 @@ jobs:
           path: dist
 
   deploy:
+    name: 2. 인터넷에 올리기 (약 30초)
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: 인터넷에 올리기
+        id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: 완료 안내
+        run: |
+          {
+            echo "## 사이트에 올라갔습니다"
+            echo
+            echo "[사이트 열기]($PAGE_URL)"
+            echo
+            echo "바뀐 내용이 안 보이면 사이트에서 Ctrl + F5를 누르세요."
+          } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
