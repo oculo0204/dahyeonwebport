@@ -1,0 +1,47 @@
+name: 카테고리 바꾸기
+
+# 저장소 주인이 쓴 "카테고리 설정" 글을 올리거나 고치면 글쓰기 양식의 카테고리를 맞추고 사이트를 다시 배포한다.
+on:
+  discussion:
+    types: [created, edited]
+
+permissions:
+  contents: write # 양식 파일 커밋
+  actions: write # Deploy 실행
+
+concurrency:
+  group: category
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    if: >-
+      github.event.discussion.title == '카테고리 설정' &&
+      github.event.discussion.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 카테고리 맞추기
+        run: node scripts/edit-category.mjs
+        env:
+          # 글 내용은 명령에 직접 끼워 넣지 않고 환경변수로만 넘긴다
+          DISCUSSION_BODY: ${{ github.event.discussion.body }}
+
+      # 워크플로가 push한 커밋은 Deploy를 자동으로 실행하지 않으므로 직접 실행한다
+      - name: 커밋하고 배포
+        run: |
+          if git diff --quiet; then
+            echo "바뀐 카테고리가 없습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/DISCUSSION_TEMPLATE/projects.yml
+          git commit -m "chore: 카테고리 변경"
+          git push
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
